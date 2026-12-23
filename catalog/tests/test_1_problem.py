@@ -14,7 +14,8 @@ class QueryCountTests(TestCase):
         self.assertEqual(response.content.count(b"data-product="), expected_rows)
         return len(captured.captured_queries)
 
-    # 문제: 목록을 여는 쿼리 수가 상품 수와 무관하다 (G1)
+    # 기능: 목록을 여는 쿼리 수가 상품 수와 무관하다 (G1) · F-CATALOG-013 · T-CATALOG-013-REG-001
+    # 경우: 상품 5개 → 25개로 늘려 목록 열기 → 쿼리 수가 같고 8개 이하
     def test_g1_query_count(self):
         category = make_category("케이크", "cake")
         stores = [make_store(), make_store(), make_store(is_open=False)]
